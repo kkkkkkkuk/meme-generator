@@ -1,0 +1,117 @@
+* {
+    font-family: Impact;
+}
+body {
+    background-color: rgb(156, 205, 248);
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+img{
+    width: 300px;
+    height: 300px;
+}
+h2 {
+    color: blueviolet;
+    background-color: rgb(213, 228, 228);
+    transition: color 0.2s;
+    transition: text-shadow 0.2s;
+    animation: drop-in 3s infinite;
+}
+h1:hover {
+    color: rgb(57, 32, 86);
+    text-shadow: rgb(73, 41, 203) 1px 1px;    
+}
+input {
+    outline: none;
+    transition: border-color 0.2s;
+    transition: box-shadow 0.2s;
+    animation: pulse 2s infinite; 
+}
+input:focus {
+    border-color: rgb(203, 144, 238);
+    box-shadow: 0 0 5px rgb(36, 0, 128);
+    animation: floats 2s;
+}
+@keyframes floats {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.floating {
+    animation: floats 3s ease-in-out infinite;
+}
+
+/* Stagger animations */
+.delay-1 { animation-delay: 0.5s; }
+.delay-2 { animation-delay: 1s; }
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);      /* Исходный размер */
+  }
+  50% {
+    transform: scale(1.05);    /* Немного увеличился */
+  }
+  100% {
+    transform: scale(1);      /* Вернулся обратно */
+  }
+}
+
+.loader {
+  --color-1: #f8eaea;
+  --color-2: #de3500;
+  --size: 1px;
+
+  position: relative;
+  width: calc(100 * var(--size));
+  height: calc(100 * var(--size));
+}
+.loader:before {
+  content: '';
+  position: absolute;
+  width: calc(48 * var(--size));
+  height: calc(48 * var(--size));
+  border-radius: 50%;
+  top: 50%;
+  left: 0;
+  transform: translate(calc(-5 * var(--size)), -50%);
+  background: linear-gradient(to right, var(--color-1) 50%, var(--color-2) 50%) no-repeat;
+  background-size: 200% auto;
+  background-position: 100% 0;
+  animation: colorBallMoveX 1.5s linear infinite alternate;
+}
+.loader:after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: calc(2 * var(--size));
+  height: 100%;
+  background: var(--color-2);
+}
+@keyframes colorBallMoveX {
+  0% {
+    background-position: 0% 0;
+    transform: translate(calc(-15 * var(--size)), -50%);
+  }
+  15%,
+  25% {
+    background-position: 0% 0;
+    transform: translate(0, -50%);
+  }
+  75%,
+  85% {
+    background-position: 100% 0;
+    transform: translate(calc(50 * var(--size)), -50%);
+  }
+  100% {
+    background-position: 100% 0;
+    transform: translate(calc(65 * var(--size)), -50%);
+  }
+}
+
+
